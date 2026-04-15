@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Juanita Benedicto — Editorial Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #2b2218;
+    --paper: #faf7f2;
+    --cream: #f0ebe0;
+    --rust: #b84a2e;
+    --gold: #b8922a;
+    --slate: #5a6272;
+    --mist: #8a9ab0;
+    --border: rgba(0,0,0,0.09);
+    --serif: 'Playfair Display', Georgia, serif;
+    --body: 'Cormorant Garamond', Georgia, serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: var(--paper);
+    font-family: var(--body);
+    cursor: default;
+  }
+
+  /* ── TRACK ── */
+  .track {
+    display: flex;
+    width: 600vw;
+    height: 100vh;
+    transition: transform 0.75s cubic-bezier(0.77, 0, 0.175, 1);
+    will-change: transform;
+  }
+
+  /* ── PAGE BASE ── */
+  .page {
+    width: 100vw;
+    height: 100vh;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── NAV ── */
+  .nav {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 100;
+  }
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  .dot.active { background: var(--ink); transform: scale(1.6); }
+
+  .arrow {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 100;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: rgba(0,0,0,0.3);
+    font-size: 1.5rem;
+    padding: 1rem;
+    transition: color 0.3s;
+    mix-blend-mode: multiply;
+  }
+  .arrow:hover { color: var(--ink); }
+  .arrow.left { left: 1rem; }
+  .arrow.right { right: 1rem; }
+  .arrow:disabled { opacity: 0.1; cursor: default; }
+
+  /* progress bar */
+  .progress {
+    position: fixed;
+    top: 0; left: 0;
+    height: 2px;
+    background: var(--rust);
+    transition: width 0.75s cubic-bezier(0.77, 0, 0.175, 1);
+    z-index: 200;
+  }
+
+  /* ══════════════════════════════════════════
+     PAGE 1 — COVER
+  ══════════════════════════════════════════ */
+  .p1 {
+    background: var(--paper);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .p1-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 3.5rem 3rem 3rem 4rem;
+    border-right: 1px solid var(--border);
+  }
+  .p1-issue {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    color: var(--rust);
+    text-transform: uppercase;
+  }
+  .p1-name {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 0.95;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .p1-name em {
+    font-style: italic;
+    color: var(--rust);
+  }
+  .p1-sub {
+    font-family: var(--body);
+    font-style: italic;
+    font-size: 1.05rem;
+    color: var(--slate);
+    line-height: 1.6;
+    max-width: 320px;
+  }
+  .p1-rule {
+    width: 40px; height: 1px;
+    background: var(--rust);
+    margin-bottom: 1rem;
+  }
+
+  .p1-right {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    background: var(--cream);
+  }
+  /* decorative large letter */
+  .p1-letter {
+    font-family: var(--serif);
+    font-size: 40vw;
+    font-weight: 900;
+    line-height: 1;
+    color: rgba(0,0,0,0.04);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    user-select: none;
+  }
+  .p1-tags {
+    position: absolute;
+    bottom: 3rem;
+    right: 3rem;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate);
+    padding: 0.25rem 0.5rem;
+    border: 1px solid rgba(0,0,0,0.15);
+    display: inline-block;
+    align-self: flex-end;
+  }
+  .p1-portrait {
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: #ddd6c8;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border: 3px solid var(--gold);
+  }
+  .p1-portrait svg {
+    width: 140px; height: 140px;
+    opacity: 0.4;
+  }
+  .p1-initials {
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 900;
+    color: var(--ink);
+    opacity: 0.35;
+    letter-spacing: -0.05em;
+  }
+
+  /* scan lines overlay */
+  .scanlines {
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* ══════════════════════════════════════════
+     PAGE 2 — COVER LETTER ESSENCE
+  ══════════════════════════════════════════ */
+  .p2 {
+    background: var(--paper);
+    display: grid;
+    grid-template-columns: 55px 1fr 1fr;
+  }
+  .p2-spine {
+    background: var(--rust);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #fff;
+    transform: rotate(180deg);
+  }
+  .p2-left {
+    padding: 4rem 2.5rem 3rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid rgba(0,0,0,0.08);
+  }
+  .p2-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+  }
+  .p2-headline {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .p2-headline em {
+    font-style: italic;
+    color: var(--rust);
+  }
+  .p2-body {
+    font-family: var(--body);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    color: #3a3530;
+    margin-top: 2rem;
+  }
+  .p2-pullquote {
+    border-left: 3px solid var(--gold);
+    padding-left: 1.25rem;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.5;
+    margin-top: auto;
+  }
+
+  .p2-right {
+    padding: 4rem 3.5rem 3rem 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .p2-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  .p2-stat:last-child { border-bottom: none; }
+  .p2-stat-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 900;
+    color: var(--rust);
+    line-height: 1;
+  }
+  .p2-stat-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate);
+  }
+  .p2-stat-desc {
+    font-family: var(--body);
+    font-size: 0.9rem;
+    color: var(--slate);
+    line-height: 1.5;
+    font-style: italic;
+  }
+
+  /* ══════════════════════════════════════════
+     PAGE 3 — TIMELINE / CAREER
+  ══════════════════════════════════════════ */
+  .p3 {
+    background: var(--cream);
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  .p3-header {
+    padding: 3rem 4rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--border);
+  }
+  .p3-title {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .p3-title span {
+    display: block;
+    font-size: 0.45em;
+    font-family: var(--mono);
+    font-weight: 400;
+    letter-spacing: 0.25em;
+    color: var(--rust);
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+  }
+  .p3-years {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    color: rgba(0,0,0,0.25);
+    letter-spacing: 0.1em;
+    text-align: right;
+  }
+
+  .p3-timeline {
+    padding: 2.5rem 4rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0 3rem;
+    overflow-y: auto;
+  }
+  .tl-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 2rem;
+  }
+  .tl-entry:last-child { border-bottom: none; }
+  .tl-year {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .tl-role {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .tl-org {
+    font-family: var(--body);
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--slate);
+  }
+  .tl-desc {
+    font-family: var(--body);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: rgba(43,34,24,0.55);
+  }
+  .tl-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--rust);
+    margin-bottom: 0.5rem;
+  }
+
+  /* ══════════════════════════════════════════
+     PAGE 4 — SKILLS & EXPERTISE
+  ══════════════════════════════════════════ */
+  .p4 {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .p4-left {
+    padding: 4rem 3rem 3rem 4rem;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    border-right: 1px solid rgba(0,0,0,0.08);
+  }
+  .p4-right {
+    padding: 4rem 4rem 3rem 3rem;
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .p4-section-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+  .p4-big {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.5vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .p4-big em { font-style: italic; color: var(--rust); }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1.5rem;
+    margin-top: 0.5rem;
+  }
+  .skill-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .skill-name {
+    font-family: var(--body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: 0.01em;
+  }
+  .skill-bar-bg {
+    height: 2px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 2px;
+    position: relative;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    position: absolute;
+    top: 0; left: 0;
+    height: 100%;
+    background: var(--rust);
+    border-radius: 2px;
+    animation: growBar 1.2s ease forwards;
+    animation-delay: var(--delay, 0s);
+    width: 0;
+  }
+  @keyframes growBar {
+    to { width: var(--pct); }
+  }
+
+  /* language pills */
+  .lang-block {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .lang-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .lang-label {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--slate);
+    width: 60px;
+  }
+  .lang-bar {
+    flex: 1;
+    height: 4px;
+    background: rgba(0,0,0,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .lang-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 4px;
+    width: var(--pct);
+  }
+
+  /* expertise list */
+  .expertise-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .exp-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+  .exp-item:first-child { border-top: 1px solid rgba(0,0,0,0.07); }
+  .exp-num {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    color: var(--rust);
+    opacity: 0.7;
+    width: 20px;
+    flex-shrink: 0;
+  }
+  .exp-text {
+    font-family: var(--body);
+    font-size: 0.95rem;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .exp-arrow {
+    margin-left: auto;
+    color: var(--gold);
+    font-size: 0.7rem;
+    opacity: 0.5;
+  }
+
+  /* ══════════════════════════════════════════
+     PAGE 5 — STORY / HUMAN SIDE
+  ══════════════════════════════════════════ */
+  .p5 {
+    background: #e8e0d0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .p5-left {
+    padding: 4rem 3rem 3rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid rgba(0,0,0,0.1);
+  }
+  .p5-right {
+    padding: 4rem 4rem 3rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    background: var(--paper);
+  }
+
+  .p5-kicker {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+  .p5-headline {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 4.5vw, 4rem);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .p5-headline em {
+    font-style: italic;
+    color: var(--rust);
+  }
+  .p5-body {
+    font-family: var(--body);
+    font-size: 1rem;
+    line-height: 1.8;
+    color: rgba(43,34,24,0.75);
+  }
+  .p5-accent-box {
+    background: rgba(0,0,0,0.05);
+    border-left: 3px solid var(--rust);
+    padding: 1.25rem 1.5rem;
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+
+  .story-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 1.25rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+  .story-card-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+  }
+  .story-card-title {
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .story-card-text {
+    font-family: var(--body);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--slate);
+  }
+  .story-card-place {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mist);
+    margin-top: 0.25rem;
+  }
+
+  /* ══════════════════════════════════════════
+     PAGE 6 — CONTACT / COLOPHON
+  ══════════════════════════════════════════ */
+  .p6 {
+    background: var(--paper);
+    display: grid;
+    grid-template-rows: 1fr auto;
+  }
+  .p6-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 100%;
+  }
+  .p6-left {
+    padding: 4rem 3rem 3rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-right: 1px solid var(--border);
+    background: var(--cream);
+  }
+  .p6-right {
+    padding: 4rem 4rem 3rem 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+  }
+
+  .p6-closing {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 3.8vw, 3.5rem);
+    font-weight: 900;
+    color: var(--ink);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .p6-closing em { font-style: italic; color: var(--rust); }
+
+  .p6-note {
+    font-family: var(--body);
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--slate);
+    max-width: 340px;
+  }
+
+  .p6-sig {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-style: italic;
+    color: var(--rust);
+    opacity: 0.7;
+  }
+
+  .contact-block {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-row:first-child { border-top: 1px solid var(--border); }
+  .contact-type {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+    width: 60px;
+    flex-shrink: 0;
+  }
+  .contact-value {
+    font-family: var(--body);
+    font-size: 0.95rem;
+    color: var(--ink);
+    opacity: 0.8;
+  }
+
+  .ref-section {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-top: auto;
+  }
+  .ref-label {
+    font-family: var(--mono);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--rust);
+  }
+  .ref-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .ref-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border);
+    background: var(--cream);
+  }
+  .ref-name {
+    font-family: var(--body);
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .ref-title {
+    font-family: var(--body);
+    font-size: 0.75rem;
+    font-style: italic;
+    color: var(--slate);
+  }
+
+  .p6-footer {
+    padding: 1rem 4rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .p6-footer-text {
+    font-family: var(--mono);
+    font-size: 0.55rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.2);
+  }
+
+  /* ── ANIMATIONS ── */
+  .page-enter .fade-in {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .page-enter.animate .fade-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-in:nth-child(1) { transition-delay: 0.1s; }
+  .fade-in:nth-child(2) { transition-delay: 0.2s; }
+  .fade-in:nth-child(3) { transition-delay: 0.3s; }
+  .fade-in:nth-child(4) { transition-delay: 0.4s; }
+  .fade-in:nth-child(5) { transition-delay: 0.5s; }
+
+  /* scrollbar hidden */
+  ::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<button class="arrow left" id="arrowLeft" onclick="go(-1)">&#8592;</button>
+<button class="arrow right" id="arrowRight" onclick="go(1)">&#8594;</button>
+
+<nav class="nav" id="nav"></nav>
+
+<div class="track" id="track">
+
+  <!-- ════ PAGE 1: COVER ════ -->
+  <section class="page p1 page-enter" id="pg0">
+    <div class="scanlines"></div>
+    <div class="p1-left">
+      <div class="fade-in">
+        <div class="p1-issue">Vol. 1 &nbsp;·&nbsp; Personal Assistant Profile &nbsp;·&nbsp; PDX</div>
+      </div>
+      <div class="fade-in" style="margin-top: auto; margin-bottom: auto;">
+        <div class="p1-name">
+          Juanita<br>
+          <em>Benedicto</em>
+        </div>
+      </div>
+      <div class="fade-in">
+        <div class="p1-rule"></div>
+        <div class="p1-sub">A decade of libraries. Four years in Mexico. A lifetime of showing up for the people who matter.</div>
+      </div>
+    </div>
+    <div class="p1-right">
+      <div class="p1-letter">J</div>
+      <div class="p1-portrait fade-in">
+        <span class="p1-initials">JB</span>
+      </div>
+      <div class="p1-tags fade-in">
+        <span class="tag">Seattle → Portland</span>
+        <span class="tag">Full-Time</span>
+        <span class="tag">Personal Assistant</span>
+        <span class="tag">Dog Lover</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ PAGE 2: COVER LETTER ════ -->
+  <section class="page p2 page-enter" id="pg1">
+    <div class="p2-spine">Juanita Benedicto — Application</div>
+    <div class="p2-left">
+      <div class="fade-in">
+        <div class="p2-label">Dear Morgan Buehler,</div>
+        <div class="p2-headline">The kind of person who <em>steps in</em> and figures it out.</div>
+      </div>
+      <div class="p2-body fade-in">
+        I thrive in fast-paced environments where trust, variety, and genuine impact define the work. I take initiative, love dogs deeply — four years in rescue — and believe no task is too small. Currently a part-time PA in Seattle, I'm seeking full-time work and am open to relocating to Portland for the right fit.
+      </div>
+      <div class="p2-pullquote fade-in">
+        "She is the Queen Bee and I am the worker bee."
+        <div style="font-size:0.75rem; margin-top:0.5rem; font-family: var(--mono); letter-spacing:0.1em; color: var(--slate);">— Orna Locker, Current Employer</div>
+      </div>
+    </div>
+    <div class="p2-right">
+      <div class="p2-stat fade-in">
+        <div class="p2-stat-num">10+</div>
+        <div class="p2-stat-label">Years as Reference Librarian</div>
+        <div class="p2-stat-desc">University of Oregon & Lane Community College</div>
+      </div>
+      <div class="p2-stat fade-in">
+        <div class="p2-stat-num">4</div>
+        <div class="p2-stat-label">Years in Guanajuato, Mexico</div>
+        <div class="p2-stat-desc">Built a computer lab, library & therapy program from scratch</div>
+      </div>
+      <div class="p2-stat fade-in">
+        <div class="p2-stat-num">30</div>
+        <div class="p2-stat-label">Girls Served at Buen Pastor</div>
+        <div class="p2-stat-desc">Ages 4–18, learning lab & literacy programs</div>
+      </div>
+      <div class="p2-stat fade-in">
+        <div class="p2-stat-num">2</div>
+        <div class="p2-stat-label">Languages</div>
+        <div class="p2-stat-desc">English (native) · Spanish (fluent)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ PAGE 3: CAREER TIMELINE ════ -->
+  <section class="page p3 page-enter" id="pg2">
+    <div class="p3-header">
+      <div class="p3-title fade-in">
+        <span>Career Arc</span>
+        The Work
+      </div>
+      <div class="p3-years fade-in">1994 ——————— 2026</div>
+    </div>
+    <div class="p3-timeline">
+      <div class="tl-entry fade-in">
+        <div class="tl-year">2024 – Present</div>
+        <div class="tl-dot"></div>
+        <div class="tl-role">Household Manager & Personal Assistant</div>
+        <div class="tl-org">Self-Employed, Seattle WA</div>
+        <div class="tl-desc">Vendor coordination, home maintenance, scheduling, travel planning, and household logistics. Anticipating needs before they arise.</div>
+      </div>
+      <div class="tl-entry fade-in">
+        <div class="tl-year">2016 – 2018</div>
+        <div class="tl-dot"></div>
+        <div class="tl-role">Web Services & Technologies Librarian</div>
+        <div class="tl-org">Bridgepoint Education, San Diego CA</div>
+        <div class="tl-desc">Led Writing Center website redesign, UX research, and discovery layer implementation. Design thinking applied to information access.</div>
+      </div>
+      <div class="tl-entry fade-in">
+        <div class="tl-year">2014</div>
+        <div class="tl-dot"></div>
+        <div class="tl-role">Children's Librarian</div>
+        <div class="tl-org">San Diego County Library, Fallbrook CA</div>
+        <div class="tl-desc">Nine weekly storytimes, outreach to Migrant Education classrooms, "Fallbrook A Leer" event — connecting children to books that inspire.</div>
+      </div>
+      <div class="tl-entry fade-in">
+        <div class="tl-year">2011 – 2013</div>
+        <div class="tl-dot"></div>
+        <div class="tl-role">Community Relations Coordinator</div>
+        <div class="tl-org">Vajrapani Institute, Boulder Creek CA</div>
+        <div class="tl-desc">Director's primary support. Managed office, coordinated retreats, handled social media, newsletters, and community development.</div>
+      </div>
+      <div class="tl-entry fade-in">
+        <div class="tl-year">2008 – 2011</div>
+        <div class="tl-dot"></div>
+        <div class="tl-role">Community Outreach & Development</div>
+        <div class="tl-org">Buen Pastor Convent, Guanajuato, Mexico</div>
+        <div class="tl-desc">Built learning lab for 30 girls. Launched compassionate touch therapy. Secured grants. Taught health ed, digital storytelling, and leadership.</div>
+      </div>
+      <div class="tl-entry fade-in">
+        <div class="tl-year">1997 – 2008</div>
+        <div class="tl-dot"></div>
+        <div class="tl-role">Reference Librarian & Web Coordinator</div>
+        <div class="tl-org">U of Oregon Libraries (6 yrs) · Lane CC (5 yrs)</div>
+        <div class="tl-desc">Headed Web Advisory Committee 5 years. Led voice & tone redesign. Managed $120k+ budget. Taught labs, workshops, and credit courses.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ PAGE 4: SKILLS ════ -->
+  <section class="page p4 page-enter" id="pg3">
+    <div class="p4-left">
+      <div class="fade-in">
+        <div class="p4-section-label">Core Competencies</div>
+        <div class="p4-big" style="margin-top:0.5rem;">Skills that <em>move things</em> forward.</div>
+      </div>
+      <div class="skill-grid fade-in">
+        <div class="skill-item">
+          <div class="skill-name">Household Management</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="--pct:97%; --delay:0.1s;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Vendor Coordination</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="--pct:95%; --delay:0.15s;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Research & Documentation</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="--pct:98%; --delay:0.2s;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Travel & Calendar Planning</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="--pct:93%; --delay:0.25s;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Project Coordination</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="--pct:96%; --delay:0.3s;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Written Communication</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="--pct:97%; --delay:0.35s;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">UX & Web Strategy</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="--pct:85%; --delay:0.4s;"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Calm Problem-Solving</div>
+          <div class="skill-bar-bg"><div class="skill-bar-fill" style="--pct:99%; --delay:0.45s;"></div></div>
+        </div>
+      </div>
+      <div class="lang-block fade-in">
+        <div class="p4-section-label" style="margin-bottom:0.5rem;">Languages</div>
+        <div class="lang-row">
+          <span class="lang-label">English</span>
+          <div class="lang-bar"><div class="lang-fill" style="--pct:100%;"></div></div>
+        </div>
+        <div class="lang-row">
+          <span class="lang-label">Spanish</span>
+          <div class="lang-bar"><div class="lang-fill" style="--pct:82%;"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="p4-right">
+      <div class="fade-in">
+        <div class="p4-section-label">Areas of Expertise</div>
+      </div>
+      <div class="expertise-list fade-in">
+        <div class="exp-item">
+          <span class="exp-num">01</span>
+          <span class="exp-text">Household & property management</span>
+          <span class="exp-arrow">→</span>
+        </div>
+        <div class="exp-item">
+          <span class="exp-num">02</span>
+          <span class="exp-text">Personal assistant support</span>
+          <span class="exp-arrow">→</span>
+        </div>
+        <div class="exp-item">
+          <span class="exp-num">03</span>
+          <span class="exp-text">Complex project coordination</span>
+          <span class="exp-arrow">→</span>
+        </div>
+        <div class="exp-item">
+          <span class="exp-num">04</span>
+          <span class="exp-text">Research & documentation</span>
+          <span class="exp-arrow">→</span>
+        </div>
+        <div class="exp-item">
+          <span class="exp-num">05</span>
+          <span class="exp-text">Travel, calendar & logistics planning</span>
+          <span class="exp-arrow">→</span>
+        </div>
+        <div class="exp-item">
+          <span class="exp-num">06</span>
+          <span class="exp-text">Vendor coordination</span>
+          <span class="exp-arrow">→</span>
+        </div>
+        <div class="exp-item">
+          <span class="exp-num">07</span>
+          <span class="exp-text">Clear & thoughtful communication</span>
+          <span class="exp-arrow">→</span>
+        </div>
+        <div class="exp-item">
+          <span class="exp-num">08</span>
+          <span class="exp-text">Calm follow-through under pressure</span>
+          <span class="exp-arrow">→</span>
+        </div>
+      </div>
+      <div class="fade-in" style="margin-top:auto;">
+        <div style="font-family:var(--body); font-size:0.85rem; font-style:italic; color:var(--slate); line-height:1.6;">
+          Education: M.L.S., University of Missouri (1996) · B.A. Psychology, summa cum laude (1994)
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ PAGE 5: STORY ════ -->
+  <section class="page p5 page-enter" id="pg4">
+    <div class="p5-left">
+      <div class="fade-in">
+        <div class="p5-kicker">The Human Behind the Résumé</div>
+        <div class="p5-headline" style="margin-top:1rem;">
+          No job is<br><em>too small.</em>
+        </div>
+      </div>
+      <div class="p5-body fade-in">
+        Four years living in a convent in central Mexico will recalibrate your sense of what matters. With the nuns' blessing, Juanita built a computer learning lab from nothing, launched a therapy program for survivors of domestic violence, and created a library for thirty girls aged four to eighteen. She did it without fanfare, and then she moved on to the next thing that needed doing.
+      </div>
+      <div class="p5-accent-box fade-in">
+        "I've always been someone who steps in, figures things out, and keeps things organized and on track."
+      </div>
+    </div>
+    <div class="p5-right">
+      <div class="p5-kicker fade-in" style="margin-bottom:0.5rem;">Notable Chapters</div>
+      <div class="story-card fade-in">
+        <div class="story-card-icon">🐕</div>
+        <div class="story-card-title">Four Years in Dog Rescue</div>
+        <div class="story-card-text">Deeply involved in rescue work in Mexico — eventually adopting one. Eager to walk, care for, and love a Bullmastiff.</div>
+        <div class="story-card-place">Mexico · 2008–2011</div>
+      </div>
+      <div class="story-card fade-in">
+        <div class="story-card-icon">📚</div>
+        <div class="story-card-title">$120,000 Collection Budget</div>
+        <div class="story-card-text">Managed the full print and online collection at University of Oregon Libraries — with rigor and care for every dollar.</div>
+        <div class="story-card-place">Eugene, OR · 1997–2003</div>
+      </div>
+      <div class="story-card fade-in">
+        <div class="story-card-icon">🌐</div>
+        <div class="story-card-title">Bilingual Outreach Events</div>
+        <div class="story-card-text">Created "Fallbrook A Leer" — a bilingual reading outreach connecting migrant families and children with books.</div>
+        <div class="story-card-place">Fallbrook, CA · 2014</div>
+      </div>
+      <div class="story-card fade-in">
+        <div class="story-card-icon">🏡</div>
+        <div class="story-card-title">Seattle → Portland, Willingly</div>
+        <div class="story-card-text">Currently in Seattle, ready to relocate for the right role. Longevity, trust, and real impact matter more than geography.</div>
+        <div class="story-card-place">Now · 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════ PAGE 6: CONTACT ════ -->
+  <section class="page p6 page-enter" id="pg5">
+    <div class="p6-main">
+      <div class="p6-left">
+        <div class="p6-closing fade-in">
+          Let's<br>connect<br><em>& begin.</em>
+        </div>
+        <div class="p6-note fade-in">
+          Juanita welcomes the opportunity to learn more about how she could support your client — and is ready to make the move to Portland for the right fit.
+        </div>
+        <div class="p6-sig fade-in">Juanita Benedicto</div>
+      </div>
+      <div class="p6-right">
+        <div class="fade-in">
+          <div style="font-family:var(--mono); font-size:0.6rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--rust); margin-bottom:0.75rem;">Get in Touch</div>
+          <div class="contact-block">
+            <div class="contact-row">
+              <span class="contact-type">Phone</span>
+              <span class="contact-value">(831) 419-1170</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-type">Email</span>
+              <span class="contact-value">juanitabenedicto@gmail.com</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-type">Location</span>
+              <span class="contact-value">Seattle, WA (open to Portland)</span>
+            </div>
+          </div>
+        </div>
+        <div class="ref-section fade-in">
+          <div class="ref-label">References</div>
+          <div class="ref-cards">
+            <div class="ref-card">
+              <div class="ref-name">Orna Locker</div>
+              <div class="ref-title">Life Coach & Landlord — Current Employer</div>
+            </div>
+            <div class="ref-card">
+              <div class="ref-name">Kira Hall Heske</div>
+              <div class="ref-title">Assoc. Director, U of Arizona Global Campus</div>
+            </div>
+            <div class="ref-card">
+              <div class="ref-name">Katy Lenn</div>
+              <div class="ref-title">Special Collections, University of Oregon Libraries</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="p6-footer">
+      <span class="p6-footer-text">Juanita Benedicto · Personal Assistant Application · PDX 2026</span>
+      <span class="p6-footer-text">Page 6 of 6</span>
+    </div>
+  </section>
+
+</div><!-- /track -->
+
+<script>
+  const PAGES = 6;
+  let cur = 0;
+  let startX = 0;
+  let dragging = false;
+
+  const track = document.getElementById('track');
+  const progress = document.getElementById('progress');
+  const nav = document.getElementById('nav');
+  const arrowL = document.getElementById('arrowLeft');
+  const arrowR = document.getElementById('arrowRight');
+
+  // build dots
+  for (let i = 0; i < PAGES; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    nav.appendChild(d);
+  }
+
+  function render() {
+    track.style.transform = `translateX(-${cur * 100}vw)`;
+    progress.style.width = `${((cur + 1) / PAGES) * 100}%`;
+    document.querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+    arrowL.disabled = cur === 0;
+    arrowR.disabled = cur === PAGES - 1;
+    // trigger animations
+    setTimeout(() => {
+      const pg = document.getElementById('pg' + cur);
+      if (pg) pg.classList.add('animate');
+    }, 200);
+  }
+
+  function go(dir) { goTo(cur + dir); }
+  function goTo(n) {
+    if (n < 0 || n >= PAGES) return;
+    // remove old animation
+    document.querySelectorAll('.page-enter').forEach(p => p.classList.remove('animate'));
+    cur = n;
+    render();
+  }
+
+  // keyboard
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') go(1);
+    if (e.key === 'ArrowLeft') go(-1);
+  });
+
+  // touch / mouse swipe
+  document.addEventListener('mousedown', e => { startX = e.clientX; dragging = true; });
+  document.addEventListener('mouseup', e => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
+    dragging = false;
+  });
+  document.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 60) go(dx < 0 ? 1 : -1);
+  });
+
+  // init
+  render();
+</script>
+</body>
+</html>
